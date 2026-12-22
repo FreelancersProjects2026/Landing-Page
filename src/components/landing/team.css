@@ -1,0 +1,37 @@
+.team-initial {
+  position: relative;
+  isolation: isolate;
+  align-self: flex-start;
+  margin: 0 0 0.2em -0.045em;
+  font-size: clamp(5rem, 11vw, 10rem);
+  font-weight: 650;
+  line-height: 1;
+  background: linear-gradient(155deg, #f1f8ff 20%, #8ec5ff 50%, #266aff 85%);
+  background-clip: text;
+  color: transparent;
+}
+
+.team-initial::before,
+.team-initial::after {
+  content: attr(data-letter);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-text-stroke: 1px #538dff90;
+  transform: translateX(0.06em);
+}
+
+.team-initial::after {
+  opacity: 0.45;
+  transform: translateX(0.12em);
+}
+
+.team-lineup article:is(:hover, :focus-within) .team-initial {
+  filter: brightness(1.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-initial {
+    transition: filter 300ms;
+  }
+}

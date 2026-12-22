@@ -56,8 +56,26 @@ function validContent(): LandingContent {
     },
     services: {
       title: 'Aplicaciones web a medida',
+      ticket: {
+        order: 'Pedido',
+        closing: 'Cierre',
+        previous: 'Anterior',
+        next: 'Siguiente',
+        restart: 'Reiniciar',
+      },
       intro: 'Construimos la herramienta que necesitas.',
-      items: [{ title: 'Sistemas de gestión', description: 'Centraliza.' }],
+      items: [
+        {
+          title: 'Sistemas de gestión',
+          description: 'Centraliza.',
+          receipt: {
+            time: '08:00',
+            kind: 'order',
+            status: 'Pedido',
+            lines: [['Total', '₡500']],
+          },
+        },
+      ],
     },
     process: {
       title: 'Primero entendemos tu negocio',

@@ -75,7 +75,7 @@ export function PrivacyPolicyView({
                 <section
                   key={heading}
                   aria-labelledby={headingId}
-                  className="mt-12 space-y-4"
+                  className="mt-6 space-y-2"
                 >
                   <h2
                     id={headingId}

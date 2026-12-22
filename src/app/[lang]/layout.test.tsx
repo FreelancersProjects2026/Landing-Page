@@ -11,14 +11,7 @@ import RootLayout, {
   generateStaticParams,
 } from './layout'
 
-vi.mock('next/font/google', () => {
-  const font = () => ({ variable: 'font' })
-  return {
-    Instrument_Sans: font,
-    Instrument_Serif: font,
-    JetBrains_Mono: font,
-  }
-})
+vi.mock('geist/font/sans', () => ({ GeistSans: { variable: 'geist' } }))
 vi.mock('@vercel/analytics/next', () => ({ Analytics: () => null }))
 
 function renderLayout(lang: string) {

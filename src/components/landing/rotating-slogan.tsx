@@ -1,5 +1,7 @@
 'use client'
 
+'use client'
+
 import { useEffect, useState, type CSSProperties } from 'react'
 
 type RotatingSloganProps = {
@@ -15,7 +17,7 @@ const WORD_INTERVAL_MS = 3500
 const LETTER_STAGGER_MS = 45
 const LETTER_FADE_MS = 500
 const COLOR_HOLD_EXTRA_MS = 200
-const gradientStops = ['#eca8d6', '#a78bfa', '#67e8f9', '#fbbf24', '#eca8d6']
+const gradientStops = ['#bcdcfc', '#80baff', '#afcfff']
 
 // Color de la letra según su posición, interpolado entre las paradas del degradado.
 function letterColor(index: number, letterCount: number): string {

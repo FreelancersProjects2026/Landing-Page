@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import type { Step } from '@modules/company-profile'
-import { ProcessStepCard } from './process-step-card'
+import { ProcessStep } from './process-step'
 import { sectionIds } from './section-ids'
 import { useInView } from './use-in-view'
 
@@ -29,38 +29,39 @@ export function HowItWorksSection({
       id={sectionIds.process}
       aria-labelledby={`${sectionIds.process}-titulo`}
       ref={sectionRef}
-      className="relative py-24 lg:py-32 bg-[oklch(0.09_0.01_260)] text-white overflow-hidden"
+      className="overflow-hidden"
     >
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-white/[0.02] blur-[100px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-        {/* Header — título + imagen */}
-        <div className="relative mb-0 lg:mb-0 grid lg:grid-cols-2 gap-4 lg:gap-12 items-end">
-          <div className="overflow-hidden pb-0 lg:pb-32">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+        <div className="grid grid-flow-dense lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-2">
             <div
-              className={`transition-all duration-1000 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'}`}
+              className={`motion-safe:transition-all duration-700 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'}`}
             >
-              <span className="inline-flex items-center gap-3 text-sm font-mono text-white/40 mb-8">
-                <span className="w-12 h-px bg-white/20" />
+              <span className="inline-block text-sm font-mono mb-5">
                 {label}
               </span>
             </div>
 
             <h2
               id={`${sectionIds.process}-titulo`}
-              className={`text-5xl md:text-6xl lg:text-[88px] font-display tracking-tight leading-[0.9] transition-all duration-1000 delay-100 ${
+              aria-label={title}
+              className={`w-full max-w-6xl motion-safe:transition-all duration-700 ${
                 isVisible
                   ? 'translate-y-0 opacity-100'
                   : 'translate-y-16 opacity-0'
               }`}
             >
-              {title}
+              {title.split(' ').map((word, i) => (
+                <span data-word key={i}>
+                  {i > 0 ? ' ' : ''}
+                  {word}
+                </span>
+              ))}
             </h2>
           </div>
 
-          {/* Imagen decorativa apoyada sobre las tarjetas */}
           <div
-            className={`relative h-[320px] lg:h-[640px] overflow-hidden transition-all duration-1000 delay-200 ${
+            className={`relative hidden lg:block h-[30rem] overflow-hidden motion-safe:transition-opacity duration-700 ${
               isVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -76,37 +77,28 @@ export function HowItWorksSection({
               aria-hidden="true"
               className="absolute bottom-0 left-0 w-full h-full object-contain object-bottom"
             />
-            {/* Degradado en el borde izquierdo */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.09_0.01_260)] via-transparent to-transparent pointer-events-none" />
           </div>
+          <ol aria-label={label}>
+            {steps.map((step, index) => (
+              <ProcessStep
+                key={step.title}
+                step={step}
+                index={index}
+                isActive={activeStep === index}
+                onSelect={() => setActiveStep(index)}
+              />
+            ))}
+          </ol>
         </div>
-
-        {/* Horizontal Steps Layout */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {steps.map((step, index) => (
-            <ProcessStepCard
-              key={step.title}
-              step={step}
-              index={index}
-              isActive={activeStep === index}
-              onSelect={() => setActiveStep(index)}
-            />
-          ))}
-        </div>
-
-        {/* Diferenciadores */}
-        <div className="mt-16 lg:mt-24 grid lg:grid-cols-12 gap-8">
+        <div className="mt-14 border-t border-white/20 pt-8 grid grid-flow-dense lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-white/40">
-              <span className="w-12 h-px bg-white/20" />
-              {differentiatorsTitle}
-            </span>
+            <span className="text-sm font-mono">{differentiatorsTitle}</span>
           </div>
-          <ul className="lg:col-span-8 grid md:grid-cols-2 gap-8">
+          <ul className="lg:col-span-8 grid grid-flow-dense md:grid-cols-2 gap-6">
             {differentiators.map((differentiator) => (
               <li
                 key={differentiator}
-                className="text-xl lg:text-2xl font-display leading-snug border-t border-white/20 pt-6"
+                className="text-lg lg:text-xl leading-snug border-l-2 border-blue-400 pl-5"
               >
                 {differentiator}
               </li>

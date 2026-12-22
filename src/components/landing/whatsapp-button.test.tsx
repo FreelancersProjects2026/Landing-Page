@@ -52,7 +52,7 @@ describe('WhatsAppButton', () => {
     expect(menu.querySelector('img')).toHaveAttribute('alt', '')
     expect(
       decodeURIComponent(menu.querySelector('img')?.getAttribute('src') ?? ''),
-    ).toContain('/logo/icono/LOGOsolutionsPJM.jpeg')
+    ).toContain('/logo/solutions.svg')
     expect(within(menu).queryByRole('img')).not.toBeInTheDocument()
     expect(
       within(menu)

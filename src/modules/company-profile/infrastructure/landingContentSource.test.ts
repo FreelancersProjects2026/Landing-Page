@@ -47,6 +47,7 @@ describe('landingContentSource', () => {
       logo: '/logo/icono/LOGOsolutionsPJM.jpeg',
       socialProfiles: [
         { label: 'Instagram', url: 'https://www.instagram.com/solutionspjm' },
+        { label: 'TikTok', url: 'https://www.tiktok.com/@solutionspjm' },
       ],
       openingHours: {
         days: [
@@ -168,6 +169,7 @@ describe('landingContentSource', () => {
         content.locale,
         content.company.address.country,
         content.company.alternateName,
+        ...content.services.items.map(({ receipt }) => receipt.kind),
         ...collectTexts({ logo, socialProfiles, openingHours }),
       ]
       const missing = collectTexts({
