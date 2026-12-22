@@ -26,7 +26,7 @@ function Horizon() {
         alt=""
         aria-hidden="true"
         fetchPriority="high"
-        className="w-full h-full object-fill"
+        className="w-full h-full object-cover object-center"
       />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_33%,#04071077,transparent_45%)]" />
       <HeroPetals />
