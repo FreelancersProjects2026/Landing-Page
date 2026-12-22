@@ -1,120 +1,95 @@
-'use client'
-
-import { Button } from '@/components/ui/button'
-import type { LandingContent } from '@modules/company-profile'
-
+import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react'
+import type { LandingContent, Locale } from '@modules/company-profile'
 import { externalLinkProps } from './external-link'
 import { HeroPetals } from './hero-petals'
-import { ParticleVisualization } from './particle-visualization'
 import { RotatingSlogan } from './rotating-slogan'
 import { sectionIds } from './section-ids'
 
-// Entrada por CSS (tw-animate-css): arranca en el primer pintado, sin esperar
-// a la hidratación. Solo desliza, sin fade-in: con opacity 0 Chrome no cuenta
-// el eslogan ni el subtítulo como candidatos LCP y gana el logo del menú.
-const entrance = 'motion-safe:animate-in fill-mode-both'
+const entrance =
+  'motion-safe:animate-in slide-in-from-bottom-4 duration-1000 fill-mode-both'
+const action =
+  'group inline-flex items-center justify-center rounded-full gap-2 sm:gap-4 h-12 sm:h-14 px-4 sm:px-7 font-medium text-sm sm:text-base transition-[translate,background-color] hover:-translate-y-1'
 
-type HeroSectionProps = {
+type HeroProps = {
   hero: LandingContent['hero']
   whatsappUrl: string
+  locale?: Locale
 }
 
-export function HeroSection({ hero, whatsappUrl }: HeroSectionProps) {
+function Horizon() {
+  return (
+    <div aria-hidden className="absolute inset-0 pointer-events-none">
+      <img
+        src="/hero/hero.webp"
+        srcSet="/hero/hero-960.webp 960w, /hero/hero.webp 1672w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="w-full h-full object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_33%,#04071077,transparent_45%)]" />
+      <HeroPetals />
+    </div>
+  )
+}
+
+export function HeroSection({ hero, whatsappUrl, locale = 'es' }: HeroProps) {
+  const split = hero.heading.indexOf('software') + 'software'.length
   return (
     <section
       id={sectionIds.home}
-      aria-labelledby={`${sectionIds.home}-titulo`}
-      className="relative min-h-screen flex flex-col justify-center items-start overflow-hidden bg-black"
+      aria-labelledby="inicio-titulo"
+      className="relative isolate min-h-[max(100svh,700px)] overflow-hidden text-center text-white flex flex-col justify-center pb-[19svh]"
     >
-      {/* Foto de fondo con animación CSS: brillo en las raíces y pétalos */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/hero/hero.webp"
-          srcSet="/hero/hero-960.webp 960w, /hero/hero.webp 1672w"
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="w-full h-full object-cover object-[70%_center] lg:object-center"
-        />
-        <div className="absolute left-[55%] top-[60%] w-[35%] h-[30%] rounded-full bg-amber-400/25 blur-3xl pointer-events-none motion-safe:animate-hero-glow" />
-        <HeroPetals />
-        {/* Subtle overlay to ensure text readability on the left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60" />
-        {/* Partículas que reaccionan al cursor en la mitad izquierda, como en Servicios */}
-        <div className="absolute inset-y-0 left-0 w-1/2 motion-reduce:hidden">
-          <ParticleVisualization />
+      <Horizon />
+      <div className="relative mt-12 px-3">
+        <div className={entrance}>
+          <h1
+            id="inicio-titulo"
+            className="mx-auto w-full max-w-6xl font-[550] tracking-[-.065em] leading-[1.04] text-[min(9vw,9.8svh,6.5rem)] whitespace-nowrap"
+          >
+            {hero.heading.slice(0, split)}{' '}
+            <span className="block bg-linear-to-r from-[#b0d5ff] via-[#70b1ff] to-[#9ccaff] text-transparent bg-clip-text pb-[.09em]">
+              {hero.heading.slice(split + 1)}
+            </span>
+          </h1>
+        </div>
+        <p
+          className={`${entrance} mt-5 text-base sm:text-xl text-[#c0ccdf] text-balance leading-relaxed`}
+        >
+          <RotatingSlogan slogan={hero.slogan} words={hero.sloganWords} />.
+        </p>
+        <p
+          className={`${entrance} text-base sm:text-xl text-[#c0ccdf] text-balance leading-relaxed`}
+        >
+          {hero.subtitle}
+        </p>
+        <div className="mt-8 flex justify-center gap-2 sm:gap-4">
+          <a
+            href={whatsappUrl}
+            {...externalLinkProps}
+            className={`${action} bg-[#87bfff] text-[#04132a] hover:bg-blue-200`}
+          >
+            {hero.cta}
+            <ArrowUpRight size={19} aria-hidden />
+          </a>
+          <a
+            href={`#${sectionIds.projects}`}
+            className={`${action} border border-white/30 bg-[#0b172c]/80 text-white hover:bg-[#1f385c]`}
+          >
+            {locale === 'es' ? 'Ver proyectos' : 'View projects'}
+            <ArrowDown size={17} aria-hidden />
+          </a>
         </div>
       </div>
-
-      {/* Subtle grid lines */}
-      <div className="absolute inset-0 z-[2] overflow-hidden pointer-events-none opacity-20">
-        {[...Array(8)].map((_, i) => (
-          <div
-            key={`h-${i}`}
-            className="absolute h-px bg-white/10"
-            style={{
-              top: `${12.5 * (i + 1)}%`,
-              left: 0,
-              right: 0,
-            }}
-          />
-        ))}
-        {[...Array(12)].map((_, i) => (
-          <div
-            key={`v-${i}`}
-            className="absolute w-px bg-white/10"
-            style={{
-              left: `${8.33 * (i + 1)}%`,
-              top: 0,
-              bottom: 0,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
-        <div className="lg:max-w-[55%]">
-          {/* Eyebrow: H1 con la palabra clave principal */}
-          <div
-            className={`mb-8 duration-700 ${entrance} slide-in-from-bottom-4`}
-          >
-            <h1
-              id={`${sectionIds.home}-titulo`}
-              className="inline-flex items-center gap-3 text-sm font-mono text-white/60"
-            >
-              <span className="w-8 h-px bg-white/30" />
-              {hero.heading}
-            </h1>
-          </div>
-
-          {/* Main headline */}
-          <div className="mb-12">
-            <p
-              className={`text-left text-[clamp(2rem,4.5vw,5.5rem)] font-display leading-[0.92] tracking-tight text-white duration-1000 ${entrance} slide-in-from-bottom-8`}
-            >
-              <RotatingSlogan slogan={hero.slogan} words={hero.sloganWords} />
-            </p>
-          </div>
-
-          <p
-            className={`text-lg lg:text-xl text-white/70 leading-relaxed max-w-xl mb-10 duration-1000 delay-200 ${entrance} slide-in-from-bottom-4`}
-          >
-            {hero.subtitle}
-          </p>
-
-          <Button
-            asChild
-            size="lg"
-            className="bg-white hover:bg-white/90 text-black px-8 h-14 text-base rounded-full"
-          >
-            <a href={whatsappUrl} {...externalLinkProps}>
-              {hero.cta}
-            </a>
-          </Button>
-        </div>
-      </div>
+      <a
+        className="absolute bottom-8 self-center text-sm flex flex-col items-center gap-2 text-blue-100 hover:text-white"
+        href={`#${sectionIds.services}`}
+      >
+        {locale === 'es' ? 'Explorar' : 'Explore'}
+        <ChevronDown size={20} className="motion-safe:animate-bounce" />
+      </a>
     </section>
   )
 }

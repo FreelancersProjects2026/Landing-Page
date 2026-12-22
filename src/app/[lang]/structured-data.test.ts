@@ -25,7 +25,10 @@ describe('buildStructuredData', () => {
         email: 'info@solutionspjm.com',
         logo: 'https://solutionspjm.com/logo/icono/LOGOsolutionsPJM.jpeg',
         image: 'https://solutionspjm.com/logo/icono/LOGOsolutionsPJM.jpeg',
-        sameAs: ['https://www.instagram.com/solutionspjm'],
+        sameAs: [
+          'https://www.instagram.com/solutionspjm',
+          'https://www.tiktok.com/@solutionspjm',
+        ],
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',

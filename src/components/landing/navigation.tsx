@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { ArrowUpRight, Globe } from 'lucide-react'
 import { useCallback, useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -73,22 +74,20 @@ export function Navigation({
             className="flex items-center gap-2 group"
           >
             <Image
-              src="/logo/icono/LOGOsolutionsPJM-192.webp"
+              src="/logo/solutions.svg"
               alt=""
               width={40}
               height={40}
               preload
-              className={`rounded-lg object-cover transition-all duration-500 ${isScrolled ? 'size-8' : 'size-10'}`}
+              className="size-9 transition-transform duration-700 group-hover:scale-105"
             />
-            <span
-              className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? 'text-xl text-foreground' : 'text-2xl text-white'}`}
-            >
+            <span className="font-display tracking-[-.05em] text-[22px] font-semibold text-white">
               {brand}
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8 text-sm [&>a]:text-[15px]">
             {navLinks
               .filter((link) => link.primary)
               .map((link) => (
@@ -110,6 +109,7 @@ export function Navigation({
             <div
               className={`flex items-center gap-3 transition-all duration-500 ${isScrolled ? 'text-sm text-foreground' : 'text-base text-white'}`}
             >
+              <Globe size={16} aria-hidden />
               <LanguageLinks
                 langs={locales.filter((lang) => lang !== locale)}
                 current={locale}
@@ -118,10 +118,10 @@ export function Navigation({
             <Button
               asChild
               size="sm"
-              className={`rounded-full transition-all duration-500 ${isScrolled ? 'bg-foreground hover:bg-foreground/90 text-background px-4 h-8 text-sm' : 'bg-white hover:bg-white/90 text-black px-6 h-10 text-base'}`}
+              className="rounded-full bg-white/5 border border-white/30 text-white hover:bg-white/15 px-5 h-11 text-base"
             >
               <a href={whatsappUrl} {...externalLinkProps}>
-                {cta}
+                {cta} <ArrowUpRight aria-hidden />
               </a>
             </Button>
           </div>

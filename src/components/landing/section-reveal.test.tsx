@@ -90,22 +90,18 @@ const cases: [string, ReactElement, number, Reveal[]][] = [
         element: () => screen.getAllByRole('article')[0],
         ...upIn('translate-y-4'),
       },
-      { element: image('/Proyectos/proyectos.webp'), ...fadeIn },
-    ],
-  ],
-  [
-    'TeamSection',
-    <TeamSection key="team" label="Equipo" {...content.team} />,
-    0.1,
-    [
-      { element: title(content.team.title), ...upIn('translate-y-8') },
-      {
-        element: () => screen.getAllByRole('article')[0],
-        ...upIn('translate-y-12'),
-      },
     ],
   ],
 ]
+
+it('permite leer el equipo antes de entrar en pantalla', () => {
+  render(<TeamSection label="Equipo" {...content.team} />)
+  expect(title(content.team.title)()).toBeVisible()
+  for (const member of content.team.members) {
+    expect(screen.getByRole('heading', { name: member.name })).toBeVisible()
+    expect(screen.getByText(member.role)).toBeVisible()
+  }
+})
 
 describe.each(cases)('%s: aparición', (_, section, threshold, reveals) => {
   it('se oculta hasta entrar en pantalla con su umbral y luego aparece', () => {

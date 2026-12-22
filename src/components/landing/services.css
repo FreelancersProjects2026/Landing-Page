@@ -1,0 +1,205 @@
+html.lenis {
+  scroll-behavior: auto;
+}
+#servicios {
+  background: radial-gradient(ellipse at 75% 48%, #142f5b, transparent 55%);
+}
+.order-steps article {
+  border-top: 1px solid #a1c6ff38;
+  padding: 1rem 0;
+}
+.order-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.035em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.order-steps button svg {
+  opacity: 0.5;
+  flex: none;
+  transition: translate 0.4s;
+}
+.order-steps button:is(:hover, [aria-pressed='true']) {
+  color: #8dc5ff;
+}
+.order-steps button[aria-pressed='true'] svg {
+  opacity: 1;
+  translate: -0.65rem;
+}
+.order-steps p {
+  margin-top: 0.5rem;
+  color: #bdcbe0;
+  line-height: 1.5;
+}
+.order-stage {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding-block: 4rem;
+  background: radial-gradient(ellipse closest-side, #5a9dfc88, transparent);
+  filter: drop-shadow(0 25px 20px #01091966);
+}
+.order-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse closest-side,
+    #7ebaff66 0 1px,
+    transparent 1px 19px
+  );
+  transform: rotate(-24deg) scale(1.35, 0.68);
+  mask-image: radial-gradient(ellipse, black 40%, transparent 72%);
+}
+.order-paper {
+  width: min(100%, 25rem);
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+  color: #102b57;
+  background: #f8fbff;
+  mask:
+    conic-gradient(from 135deg at top, black 90deg, transparent 0) top/12px 6px
+      repeat-x,
+    linear-gradient(black 0 0) center/100% calc(100% - 11px) no-repeat,
+    conic-gradient(from -45deg at bottom, black 90deg, transparent 0)
+      bottom/12px 6px repeat-x;
+  font-variant-numeric: tabular-nums;
+}
+.order-print {
+  margin-top: 1.5rem;
+  font-size: clamp(0.94rem, 1.35vw, 1rem);
+}
+.order-print time {
+  color: #4c6179;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.order-print strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: #174885;
+  background: #e0edff;
+  padding: 0.36rem 0.75rem;
+  border-radius: 2rem;
+  margin: 0.65rem 0 1.15rem;
+}
+.order-print[data-kind='order'] strong {
+  background: #fff0cd;
+  color: #804400;
+}
+.order-print[data-kind='payment'] strong {
+  background: #d5f6e8;
+  color: #06573e;
+}
+.order-print dl {
+  min-height: 9rem;
+}
+.order-print dd {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.order-print dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding-block: 0.45rem;
+}
+.order-print:not([data-kind='pickup']) dl div:last-child {
+  font-weight: 700;
+  align-items: center;
+  border-top: 1px dashed #94a8c1;
+  margin-top: 0.5rem;
+  padding-block: 1rem;
+}
+.order-print:not([data-kind='pickup']) dl div:last-child dd {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  letter-spacing: -0.045em;
+}
+.ticket-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ccd8e6;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ticket-actions button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #143972;
+  color: white;
+  border-radius: 0.8rem;
+  height: 2.85rem;
+  padding: 0 0.85rem;
+  transition: background 0.25s;
+}
+.ticket-actions button:first-child {
+  background: #e0eaf9;
+  color: #143972;
+}
+.ticket-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ticket-actions button:enabled:hover {
+  background: #22599e;
+  color: white;
+}
+#servicios .ticket-actions button:focus-visible {
+  outline: 3px solid #22599e;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .order-print {
+    animation: print-order 0.38s ease-out;
+  }
+  @keyframes print-order {
+    from {
+      opacity: 0.3;
+      transform: translateY(-8px);
+    }
+  }
+}
+@media (max-width: 63.99rem) {
+  .order-demo {
+    max-width: 38rem;
+    gap: 1rem;
+  }
+  .order-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+  .order-steps button {
+    min-height: 3rem;
+    font-size: 1.05rem;
+  }
+  .order-steps button svg {
+    display: none;
+  }
+  .order-steps article:has([aria-pressed='true']) {
+    border-color: #8dc5ff;
+  }
+  .order-steps p {
+    font-size: 0.875rem;
+  }
+  .order-stage {
+    padding-block: 1.5rem;
+  }
+  .order-paper {
+    padding: 1.25rem;
+  }
+}

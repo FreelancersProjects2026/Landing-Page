@@ -40,23 +40,25 @@ Servicios · Cómo trabajamos · Proyectos · Equipo · Contacto
 ### 1. Hero
 
 - **H1 (etiqueta superior):** Desarrollo de software a medida en Costa Rica
-- **Eslogan (titular visual):** Software que comienza por entender tu negocio
+- **Eslogan:** Diseñamos aplicaciones web para tu negocio
 - **Palabras rotativas del eslogan (cambian cada 3,5 segundos; la primera es la del eslogan):** negocio,
   empresa, operación, proceso, idea
-- **Subtítulo:** Desde Costa Rica desarrollamos software a medida para negocios de cualquier país:
-  sistemas de gestión, control y métricas hechos para tu operación real.
-- **Botón:** Cotiza por WhatsApp
+- **Subtítulo:** Automatiza tareas, organiza tus datos y controla tu operación.
+- **Botón:** Hablemos
 
 ### 2. Servicios
 
-- **Título:** Aplicaciones web a medida para tu operación
-- **Introducción:** Si buscas crear software a la medida, hacer un sistema para tu negocio o
-  desarrollar una aplicación web, construimos la herramienta que tu operación necesita.
-- **Sistemas de gestión empresarial:** Centraliza la información de tu negocio en un solo lugar,
-  con software administrativo pensado para pymes.
-- **Control de personal y producción:** Registra qué hizo cada trabajador, cuándo y cuánto.
-- **Control de cuentas y cobros:** Lleva tus cuentas, viajes, pedidos y cobros sin hojas sueltas.
-- **Historial y métricas del negocio:** Consulta tu historial y toma decisiones con datos reales.
+- **Título:** Del pedido al cobro.
+- **Tiquete:** Pedido CR–042 · Cierre de caja · Anterior · Siguiente · Reiniciar
+- **Introducción:** Así conectamos ventas, equipo y caja en un solo sistema. Prueba cada paso con este pedido de café de ejemplo.
+- **Tomar el pedido:** Un mensaje de WhatsApp se convierte en un pedido con cantidades y precios.
+  08:12 · Por cobrar · 2 × Tarrazú · ₡9 000 · 1 × Orosí · ₡4 000 · Total · ₡13 000
+- **Preparar la entrega:** Ana empaca el café. El equipo ve quién lo preparó y a qué hora quedó listo.
+  08:25 · Listo para retirar · Responsable · Ana · Tarrazú · 2 × 250 g · Orosí · 1 × 250 g
+- **Registrar el pago:** El pago por SINPE queda vinculado al pedido y la cuenta queda en cero.
+  09:05 · Pagado · Total · ₡13 000 · SINPE · ₡13 000 · Saldo · ₡0
+- **Ver el cierre:** La venta se suma al cierre del día sin volver a digitar el monto.
+  18:00 · Ventas del día · Otros pedidos · ₡84 000 · Este pedido · ₡13 000 · Total · ₡97 000
 
 ### 3. Cómo trabajamos
 
@@ -75,10 +77,12 @@ Servicios · Cómo trabajamos · Proyectos · Equipo · Contacto
 - **Agromonitoreo:** Software agrícola que centraliza las métricas de los agricultores: control de
   cosechas con su historial, tramos trabajados y registro de producción por trabajador mediante
   plantillas.
-- **Sistema Centralizado para el Control y Manejo de Turismo:** Software para empresas de turismo
+- **Transporte turístico**
+  **Sistema Centralizado para el Control y Manejo de Turismo:** Software para empresas de turismo
   que reúne el control de transporte privado en un solo sistema: gestión de viajes, cuentas y
   cobros.
-- **Seguimiento de Cuentas mediante Lectura de Correos Electrónicos:** Plataforma que registra
+- **Registro de pagos**
+  **Seguimiento de Cuentas mediante Lectura de Correos Electrónicos:** Plataforma que registra
   automáticamente cada pago recibido: lee únicamente los correos de los bancos autorizados y los
   presenta en un dashboard claro y siempre actualizado.
 - **Orgánico CR:** Tienda en línea de productos orgánicos de productores locales de Costa Rica:
@@ -141,24 +145,25 @@ Services · How we work · Projects · Team · Contact
 ### 1. Hero
 
 - **H1 (eyebrow):** Custom software development in Costa Rica
-- **Slogan (visual headline):** Software that starts by understanding your business
+- **Slogan:** We build web applications for your business
 - **Slogan rotating words (change every 8 seconds; the first one is the slogan's):** business, company,
   operation, process, idea
-- **Subtitle:** From Costa Rica, we build custom software for businesses anywhere: management,
-  tracking and metrics systems made for how you actually operate.
-- **Button:** Get a quote on WhatsApp
+- **Subtitle:** Automate tasks, organize your data and manage your operations.
+- **Button:** Let’s talk
 
 ### 2. Services
 
-- **Title:** Custom web applications for your operation
-- **Intro:** Whether you want to build custom software, need custom software for your business or a
-  web application, we build the tool your operation needs.
-- **Business management software:** Bring your business information together in one place, with
-  small business software designed around you.
-- **Employee and production tracking:** Record what each worker did, when and how much.
-- **Billing and accounts management:** Keep track of accounts, trips, orders and payments without
-  scattered spreadsheets.
-- **History and business metrics:** Check your history and make decisions with real data.
+- **Title:** From order to payment.
+- **Ticket:** Order CR–042 · Daily close · Previous · Next · Restart
+- **Intro:** See how one system connects sales, staff and payments. Try each step with this sample coffee order.
+- **Take the order:** A WhatsApp message becomes an order with quantities and prices.
+  08:12 · Payment due · 2 × Tarrazú · ₡9 000 · 1 × Orosí · ₡4 000 · Total · ₡13 000
+- **Pack the order:** Ana packs the coffee. Everyone can see who prepared it and when it was ready.
+  08:25 · Ready for pickup · Packed by · Ana · Tarrazú · 2 × 250 g · Orosí · 1 × 250 g
+- **Record payment:** The SINPE payment is linked to the order and the balance drops to zero.
+  09:05 · Paid · Total · ₡13 000 · SINPE · ₡13 000 · Balance · ₡0
+- **Close the day:** The sale appears in the daily total without entering the amount again.
+  18:00 · Daily sales · Other orders · ₡84 000 · This order · ₡13 000 · Total · ₡97 000
 
 ### 3. How we work
 
@@ -176,10 +181,12 @@ Services · How we work · Projects · Team · Contact
 - **Title:** Projects already solving real problems
 - **Agromonitoreo:** Agricultural software that centralizes farmers' metrics: harvest tracking with
   full history, worked sections and production records per worker using templates.
-- **Sistema Centralizado para el Control y Manejo de Turismo** (Centralized Tourism Control and
+- **Tourist transportation**
+  **Sistema Centralizado para el Control y Manejo de Turismo** (Centralized Tourism Control and
   Management System): Tourism management software that brings private transport into one system —
   a private transport management system for trips, accounts and payments.
-- **Seguimiento de Cuentas mediante Lectura de Correos Electrónicos** (Account Tracking through
+- **Payment tracking**
+  **Seguimiento de Cuentas mediante Lectura de Correos Electrónicos** (Account Tracking through
   Email Reading): A platform that automatically records every payment received: it reads only
   emails from authorized bank senders and presents them in a clear, always up-to-date dashboard.
 - **Orgánico CR:** Online store for organic produce from local Costa Rican growers: catalog,

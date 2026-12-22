@@ -1,11 +1,30 @@
-import { Instagram, Mail, MessageCircle, type LucideIcon } from 'lucide-react'
+import {
+  createLucideIcon,
+  Instagram,
+  Mail,
+  MessageCircle,
+  type LucideIcon,
+} from 'lucide-react'
 import type { Contact, LandingContent } from '@modules/company-profile'
 
 import { FooterContactLink } from './footer-contact-link'
 import { sectionIds } from './section-ids'
 
+const TikTok = createLucideIcon('TikTok', [
+  [
+    'path',
+    {
+      key: 'note',
+      fill: 'currentColor',
+      stroke: 'none',
+      d: 'M12 2h3.5A5.5 5.5 0 0 0 21 7.5V11a9 9 0 0 1-5.5-1.88V16a6.5 6.5 0 1 1-5.5-6.42v3.6A3 3 0 1 0 12 16Z',
+    },
+  ],
+])
+
 const socialChannels: Record<string, { icon: LucideIcon; accent: string }> = {
   Instagram: { icon: Instagram, accent: '#E1306C' },
+  TikTok: { icon: TikTok, accent: '#25F4EE' },
 }
 
 type FooterSectionProps = {

@@ -1,0 +1,101 @@
+@import './projects.css';
+
+main {
+  --muted-foreground: #acbcd3;
+  color: #eff5ff;
+}
+main:has(> #inicio) > section:not(#inicio) {
+  padding-block: clamp(7rem, 12vw, 12rem);
+}
+main:has(> #inicio) h2,
+main:not(:has(#inicio)) h1 {
+  font-size: clamp(2.25rem, 4.8vw, 4.8rem);
+  font-weight: 520;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+main h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  font-weight: 500;
+}
+main span.font-mono {
+  color: #91c4ff;
+  font-family: inherit;
+}
+main img:not([src*='logo'], [src*='hero']) {
+  filter: grayscale(1) sepia(0.6) saturate(2.6) hue-rotate(175deg);
+  transition: scale 0.7s ease-out;
+}
+main img:hover:not([src*='hero']) {
+  scale: 1.05;
+}
+#inicio {
+  background: #04070f;
+}
+#inicio::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 6%;
+  background: linear-gradient(transparent, #04070f);
+  pointer-events: none;
+}
+html:lang(en) #inicio h1 {
+  font-size: min(7.9vw, 9svh, 5.75rem);
+}
+#inicio a:focus-visible,
+main button:focus-visible {
+  outline: 2px solid #8ec4ff;
+  outline-offset: 4px;
+}
+main > button[data-state] {
+  background: #112038;
+  color: #b6d9ff;
+  border: 1px solid #6dafff77;
+  right: 1.5rem;
+  bottom: 1.5rem;
+}
+#contacto > div > div {
+  background: radial-gradient(ellipse at 100% 0%, #173257, #09101d 72%);
+  border: 1px solid #9ebfff30;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+#como-trabajamos,
+#preguntas-frecuentes {
+  background: linear-gradient(130deg, #0b1424, #050a13);
+}
+#contacto a[href*='wa.me'] {
+  background: #8ec4ff;
+  color: #04070f;
+  max-width: 100%;
+  padding-inline: 1rem;
+  white-space: normal;
+}
+footer[class] {
+  background: #04070f;
+}
+footer :is(p, a, ul)[class*='text-white/'] {
+  color: #b4c4da;
+}
+footer a:hover {
+  color: #86bcff;
+}
+main:not(:has(#inicio)) {
+  background:
+    radial-gradient(ellipse at top right, #142e51, transparent 55%), #04070f;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  main *,
+  main *::before,
+  main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

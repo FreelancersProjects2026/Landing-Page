@@ -53,6 +53,12 @@ export interface Contact {
 }
 
 export interface Service {
+  readonly receipt: {
+    readonly kind: 'order' | 'pickup' | 'payment' | 'closing'
+    readonly time: string
+    readonly status: string
+    readonly lines: readonly (readonly [string, string])[]
+  }
   readonly title: string
   readonly description: string
 }
@@ -63,6 +69,7 @@ export interface Step {
 }
 
 export interface Project {
+  readonly shortName?: string
   readonly name: string
   /** Traducción del nombre cuando este se conserva en otro idioma. */
   readonly nameTranslation?: string
@@ -127,6 +134,13 @@ export interface LandingContent {
     readonly cta: string
   }
   readonly services: {
+    readonly ticket: {
+      readonly order: string
+      readonly closing: string
+      readonly previous: string
+      readonly next: string
+      readonly restart: string
+    }
     readonly title: string
     readonly intro: string
     readonly items: readonly Service[]

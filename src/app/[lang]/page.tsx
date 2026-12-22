@@ -1,4 +1,5 @@
 import { Navigation } from '@/components/landing/navigation'
+import { OrbitMotion } from '@/components/landing/orbit-motion'
 import { HeroSection } from '@/components/landing/hero-section'
 import { ServicesSection } from '@/components/landing/services-section'
 import { HowItWorksSection } from '@/components/landing/how-it-works-section'
@@ -59,7 +60,7 @@ export default async function Home({
       />
       {/* clip, no hidden: hidden convierte <main> en contenedor de scroll y anula los sticky.
           hidden queda solo de respaldo para navegadores sin clip (Safari ≤ 15). */}
-      <main className="relative min-h-screen overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">
+      <main className="relative min-h-screen overflow-x-hidden w-full max-w-full supports-[overflow:clip]:overflow-x-clip">
         <Navigation
           brand={content.company.name}
           menu={content.menu}
@@ -67,7 +68,12 @@ export default async function Home({
           whatsappUrl={whatsappUrl}
           locale={content.locale}
         />
-        <HeroSection hero={content.hero} whatsappUrl={whatsappUrl} />
+        <OrbitMotion />
+        <HeroSection
+          hero={content.hero}
+          whatsappUrl={whatsappUrl}
+          locale={content.locale}
+        />
         <ServicesSection label={content.menu.services} {...content.services} />
         <HowItWorksSection label={content.menu.process} {...content.process} />
         <ProjectsSection label={content.menu.projects} {...content.projects} />

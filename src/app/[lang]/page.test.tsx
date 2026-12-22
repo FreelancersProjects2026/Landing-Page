@@ -23,6 +23,13 @@ function renderPage(lang: string) {
 describe.each(['es', 'en'])('Home (%s)', (lang) => {
   const content = getLandingContent(lang)
 
+  it('permite consultar proyectos desde la portada', async () => {
+    const { container } = render(await renderPage(lang))
+    expect(
+      container.querySelector('#inicio a[href="#proyectos"]'),
+    ).toHaveAccessibleName(lang === 'es' ? 'Ver proyectos' : 'View projects')
+  })
+
   it('renderiza el menú, las 8 secciones, el footer y el botón flotante en orden', async () => {
     const { container } = render(await renderPage(lang))
     const children = Array.from(container.querySelector('main')?.children ?? [])

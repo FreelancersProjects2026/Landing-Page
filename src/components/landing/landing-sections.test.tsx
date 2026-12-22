@@ -6,6 +6,7 @@ import { getLandingContent } from '@modules/company-profile'
 import { CtaSection } from './cta-section'
 import { FaqSection } from './faq-section'
 import { FooterSection } from './footer-section'
+import userEvent from '@testing-library/user-event'
 import { HeroSection } from './hero-section'
 import { HowItWorksSection } from './how-it-works-section'
 import { Navigation } from './navigation'
@@ -44,7 +45,7 @@ describe('Navigation', () => {
     // Siempre está arriba del pliegue: se precarga en vez de cargarse en diferido.
     expect(logo).not.toHaveAttribute('loading', 'lazy')
     expect(decodeURIComponent(logo?.getAttribute('src') ?? '')).toContain(
-      '/logo/icono/LOGOsolutionsPJM-192.webp',
+      '/logo/solutions.svg',
     )
     expect(
       within(nav)
@@ -367,10 +368,15 @@ describe('HowItWorksSection: accesibilidad', () => {
     ).toHaveLength(0)
   })
 
-  it('no anima el indicador del paso activo como si fuera a avanzar solo', () => {
-    const { container } = renderProcess()
-
-    expect(container.querySelector('.animate-progress')).toBeNull()
+  it('expone las etapas en orden con su descripción accesible', () => {
+    renderProcess()
+    const list = screen.getByRole('list', { name: content.menu.process })
+    const buttons = within(list).getAllByRole('button')
+    expect(buttons).toHaveLength(content.process.steps.length)
+    content.process.steps.forEach((step, index) => {
+      expect(buttons[index]).toHaveAccessibleName(step.title)
+      expect(buttons[index]).toHaveAccessibleDescription(step.description)
+    })
   })
 
   it('no cambia de paso sola: el paso activo cambia solo con un clic', () => {
@@ -557,6 +563,7 @@ describe('FooterSection', () => {
       'WhatsApp +506 6440-0832',
       'info@solutionspjm.com',
       'Instagram',
+      'TikTok',
     ].map((name) => within(footer).getByRole('link', { name }).closest('li'))
     expect(new Set(rows).size).toBe(1)
     expect(rows[0]).toHaveClass('flex', 'items-center', 'gap-3')
@@ -578,13 +585,24 @@ describe('FooterSection', () => {
     const contact = within(footer).getByText('Paraíso de Cartago, Costa Rica')
       .parentElement as HTMLElement
     const icons = contact.querySelectorAll('svg')
-    expect(icons).toHaveLength(3)
+    expect(icons).toHaveLength(4)
     icons.forEach((icon) => expect(icon).toHaveAttribute('aria-hidden', 'true'))
   })
 })
 
 describe('ProjectsSection', () => {
-  it('muestra cada proyecto con su nombre y lo logrado; solo Orgánico CR enlaza', () => {
+  it('permite comparar las soluciones sin seleccionar tarjetas ni cargar fotografías', () => {
+    render(<ProjectsSection label="Proyectos" {...content.projects} />)
+    const section = screen.getByRole('region', { name: content.projects.title })
+    expect(section.querySelector('img, [aria-pressed]')).toBeNull()
+    expect(within(section).getAllByRole('article')).toHaveLength(4)
+    for (const project of content.projects.items) {
+      expect(within(section).getByText(project.description)).toBeVisible()
+    }
+  })
+
+  it('muestra cada proyecto con su nombre y lo logrado; solo Orgánico CR enlaza', async () => {
+    const user = userEvent.setup()
     const { projects } = getLandingContent('en')
     render(<ProjectsSection label="Projects" {...projects} />)
     const section = screen.getByRole('region', { name: projects.title })
@@ -592,8 +610,14 @@ describe('ProjectsSection', () => {
     expect(section).toHaveAttribute('id', 'proyectos')
     for (const project of projects.items) {
       expect(
-        within(section).getByRole('heading', { name: project.name }),
+        within(section).getByRole('heading', {
+          name: project.shortName ?? project.name,
+        }),
       ).toBeInTheDocument()
+      if (project.shortName) {
+        await user.click(within(section).getByText(project.shortName))
+        expect(within(section).getByText(project.name)).toBeVisible()
+      }
       expect(within(section).getByText(project.description)).toBeVisible()
     }
     expect(
@@ -648,13 +672,18 @@ describe('TeamSection', () => {
     }
   })
 
-  it('muestra cada red social como botón con icono y nombre accesible', () => {
+  it('distingue los perfiles de una misma red por el nombre del integrante', () => {
     render(<TeamSection label={content.menu.team} {...content.team} />)
     const section = screen.getByRole('region', { name: content.team.title })
 
-    for (const link of within(section).getAllByRole('link')) {
-      expect(link.querySelector('svg[aria-hidden="true"]')).not.toBeNull()
-      expect(link.querySelector('.sr-only')?.textContent).toBe(link.textContent)
+    for (const member of content.team.members) {
+      for (const { label, url } of member.links) {
+        const name = `${label}: ${member.name}`
+        expect(within(section).getByRole('link', { name })).toHaveAttribute(
+          'href',
+          url,
+        )
+      }
     }
   })
 })
@@ -690,28 +719,6 @@ describe('Imágenes WebP de la landing', () => {
       '/ComoTrabajamos/como-trabajamos.webp',
       '1212',
       '1298',
-    ],
-    [
-      'Proyectos',
-      <ProjectsSection
-        key="projects"
-        label="Proyectos"
-        {...content.projects}
-      />,
-      '/Proyectos/proyectos.webp',
-      '1600',
-      '903',
-    ],
-    [
-      'Servicios',
-      <ServicesSection
-        key="services"
-        label="Servicios"
-        {...content.services}
-      />,
-      '/Servicios/servicios.webp',
-      '1600',
-      '903',
     ],
     [
       'Footer',

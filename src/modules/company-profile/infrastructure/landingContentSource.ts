@@ -25,6 +25,7 @@ const company: Contact = {
   // URL canónica del perfil, sin los parámetros de seguimiento que envió el cliente (spec 016).
   socialProfiles: [
     { label: 'Instagram', url: 'https://www.instagram.com/solutionspjm' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/@solutionspjm' },
   ],
   // Horario confirmado por el cliente (spec 021). Si cambia, cambiar también footer.hours.
   openingHours: {
@@ -110,35 +111,82 @@ const es = validateLandingContent({
   },
   hero: {
     heading: 'Desarrollo de software a medida en Costa Rica',
-    slogan: 'Software que comienza por entender tu negocio',
+    slogan: 'Diseñamos aplicaciones web para tu negocio',
     sloganWords: ['negocio', 'empresa', 'operación', 'proceso', 'idea'],
-    subtitle:
-      'Desde Costa Rica desarrollamos software a medida para negocios de cualquier país: sistemas de gestión, control y métricas hechos para tu operación real.',
-    cta: 'Cotiza por WhatsApp',
+    subtitle: 'Automatiza tareas, organiza tus datos y controla tu operación.',
+    cta: 'Hablemos',
   },
   services: {
-    title: 'Aplicaciones web a medida para tu operación',
+    title: 'Del pedido al cobro.',
+    ticket: {
+      order: 'Pedido CR–042',
+      closing: 'Cierre de caja',
+      previous: 'Anterior',
+      next: 'Siguiente',
+      restart: 'Reiniciar',
+    },
     intro:
-      'Si buscas crear software a la medida, hacer un sistema para tu negocio o desarrollar una aplicación web, construimos la herramienta que tu operación necesita.',
+      'Así conectamos ventas, equipo y caja en un solo sistema. Prueba cada paso con este pedido de café de ejemplo.',
     items: [
       {
-        title: 'Sistemas de gestión empresarial',
+        title: 'Tomar el pedido',
         description:
-          'Centraliza la información de tu negocio en un solo lugar, con software administrativo pensado para pymes.',
+          'Un mensaje de WhatsApp se convierte en un pedido con cantidades y precios.',
+        receipt: {
+          time: '08:12',
+          status: 'Por cobrar',
+          kind: 'order',
+          lines: [
+            ['2 × Tarrazú', '₡9 000'],
+            ['1 × Orosí', '₡4 000'],
+            ['Total', '₡13 000'],
+          ],
+        },
       },
       {
-        title: 'Control de personal y producción',
-        description: 'Registra qué hizo cada trabajador, cuándo y cuánto.',
+        title: 'Preparar la entrega',
+        description:
+          'Ana empaca el café. El equipo ve quién lo preparó y a qué hora quedó listo.',
+        receipt: {
+          time: '08:25',
+          status: 'Listo para retirar',
+          kind: 'pickup',
+          lines: [
+            ['Responsable', 'Ana'],
+            ['Tarrazú', '2 × 250 g'],
+            ['Orosí', '1 × 250 g'],
+          ],
+        },
       },
       {
-        title: 'Control de cuentas y cobros',
+        title: 'Registrar el pago',
         description:
-          'Lleva tus cuentas, viajes, pedidos y cobros sin hojas sueltas.',
+          'El pago por SINPE queda vinculado al pedido y la cuenta queda en cero.',
+        receipt: {
+          time: '09:05',
+          status: 'Pagado',
+          kind: 'payment',
+          lines: [
+            ['Total', '₡13 000'],
+            ['SINPE', '₡13 000'],
+            ['Saldo', '₡0'],
+          ],
+        },
       },
       {
-        title: 'Historial y métricas del negocio',
+        title: 'Ver el cierre',
         description:
-          'Consulta tu historial y toma decisiones con datos reales.',
+          'La venta se suma al cierre del día sin volver a digitar el monto.',
+        receipt: {
+          time: '18:00',
+          status: 'Ventas del día',
+          kind: 'closing',
+          lines: [
+            ['Otros pedidos', '₡84 000'],
+            ['Este pedido', '₡13 000'],
+            ['Total', '₡97 000'],
+          ],
+        },
       },
     ],
   },
@@ -182,11 +230,13 @@ const es = validateLandingContent({
       },
       {
         name: projectNames.tourism,
+        shortName: 'Transporte turístico',
         description:
           'Software para empresas de turismo que reúne el control de transporte privado en un solo sistema: gestión de viajes, cuentas y cobros.',
       },
       {
         name: projectNames.payments,
+        shortName: 'Registro de pagos',
         description:
           'Plataforma que registra automáticamente cada pago recibido: lee únicamente los correos de los bancos autorizados y los presenta en un dashboard claro y siempre actualizado.',
       },
@@ -309,34 +359,82 @@ const en = validateLandingContent({
   },
   hero: {
     heading: 'Custom software development in Costa Rica',
-    slogan: 'Software that starts by understanding your business',
+    slogan: 'We build web applications for your business',
     sloganWords: ['business', 'company', 'operation', 'process', 'idea'],
-    subtitle:
-      'From Costa Rica, we build custom software for businesses anywhere: management, tracking and metrics systems made for how you actually operate.',
-    cta: 'Get a quote on WhatsApp',
+    subtitle: 'Automate tasks, organize your data and manage your operations.',
+    cta: 'Let’s talk',
   },
   services: {
-    title: 'Custom web applications for your operation',
+    title: 'From order to payment.',
+    ticket: {
+      order: 'Order CR–042',
+      closing: 'Daily close',
+      previous: 'Previous',
+      next: 'Next',
+      restart: 'Restart',
+    },
     intro:
-      'Whether you want to build custom software, need custom software for your business or a web application, we build the tool your operation needs.',
+      'See how one system connects sales, staff and payments. Try each step with this sample coffee order.',
     items: [
       {
-        title: 'Business management software',
+        title: 'Take the order',
         description:
-          'Bring your business information together in one place, with small business software designed around you.',
+          'A WhatsApp message becomes an order with quantities and prices.',
+        receipt: {
+          time: '08:12',
+          status: 'Payment due',
+          kind: 'order',
+          lines: [
+            ['2 × Tarrazú', '₡9 000'],
+            ['1 × Orosí', '₡4 000'],
+            ['Total', '₡13 000'],
+          ],
+        },
       },
       {
-        title: 'Employee and production tracking',
-        description: 'Record what each worker did, when and how much.',
-      },
-      {
-        title: 'Billing and accounts management',
+        title: 'Pack the order',
         description:
-          'Keep track of accounts, trips, orders and payments without scattered spreadsheets.',
+          'Ana packs the coffee. Everyone can see who prepared it and when it was ready.',
+        receipt: {
+          time: '08:25',
+          status: 'Ready for pickup',
+          kind: 'pickup',
+          lines: [
+            ['Packed by', 'Ana'],
+            ['Tarrazú', '2 × 250 g'],
+            ['Orosí', '1 × 250 g'],
+          ],
+        },
       },
       {
-        title: 'History and business metrics',
-        description: 'Check your history and make decisions with real data.',
+        title: 'Record payment',
+        description:
+          'The SINPE payment is linked to the order and the balance drops to zero.',
+        receipt: {
+          time: '09:05',
+          status: 'Paid',
+          kind: 'payment',
+          lines: [
+            ['Total', '₡13 000'],
+            ['SINPE', '₡13 000'],
+            ['Balance', '₡0'],
+          ],
+        },
+      },
+      {
+        title: 'Close the day',
+        description:
+          'The sale appears in the daily total without entering the amount again.',
+        receipt: {
+          time: '18:00',
+          status: 'Daily sales',
+          kind: 'closing',
+          lines: [
+            ['Other orders', '₡84 000'],
+            ['This order', '₡13 000'],
+            ['Total', '₡97 000'],
+          ],
+        },
       },
     ],
   },
@@ -379,12 +477,14 @@ const en = validateLandingContent({
       },
       {
         name: projectNames.tourism,
+        shortName: 'Tourist transportation',
         nameTranslation: 'Centralized Tourism Control and Management System',
         description:
           'Tourism management software that brings private transport into one system — a private transport management system for trips, accounts and payments.',
       },
       {
         name: projectNames.payments,
+        shortName: 'Payment tracking',
         nameTranslation: 'Account Tracking through Email Reading',
         description:
           'A platform that automatically records every payment received: it reads only emails from authorized bank senders and presents them in a clear, always up-to-date dashboard.',
